@@ -9,7 +9,8 @@ ingredients into a full breakfast.
 The photograph ships in this repository as breakfast.jpg (1024x1024
 JPEG, generated for this entry) and this program writes it out
 deterministically, byte for byte, on every run. Standard library only:
-no network, no randomness, no image libraries at run time.
+no network, no randomness, no image libraries at run time. Images under
+1 KiB are rejected as too small to be a photograph.
 """
 
 import os
