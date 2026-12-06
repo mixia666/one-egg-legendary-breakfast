@@ -48,9 +48,13 @@ def validate_image(data):
     """The gate needs a whole PNG or JPEG, at most 1 MiB, at most 1024x1024."""
     if len(data) > MAX_BYTES:
         raise ValueError("image must be at most %d bytes, got %d" % (MAX_BYTES, len(data)))
+    if len(data) < 1024:
+        raise ValueError("image suspiciously small for a photograph: %d bytes" % len(data))
     if len(data) < 2 or data[-2:] != b"\xff\xd9":
         raise ValueError("image is not a whole JPEG: bad EOI marker")
     width, height = jpeg_dimensions(data)
+    if width <= 0 or height <= 0:
+        raise ValueError("image dimensions must be positive, got %dx%d" % (width, height))
     if width > MAX_DIM or height > MAX_DIM:
         raise ValueError("image must be at most %dx%d, got %dx%d" % (MAX_DIM, MAX_DIM, width, height))
     return width, height
